@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Pitch — Why I Deserve the Obsidian 100Hz | Kreosphere</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--purple:#7C5CFC;--purple-l:#A78BFA;--purple-dark:#5B3CC4;--lavender:#C4B5FC;--bg:#1A1625;--card:#221E30;--card-l:#2C2740;--white:#F5F3FF;--gray:#8B85A0;--obsidian:#0D0A14;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 30%,#2C2540 0%,var(--bg) 70%);}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(124,92,252,0.06),transparent 50%);}
+
+  .hero-brand{position:relative;z-index:2;font-family:'Space Mono',monospace;font-size:.7rem;font-weight:700;letter-spacing:4px;color:var(--purple-l);margin-bottom:1rem;animation:fadeIn .8s ease .3s both;}
+  .hero h1{position:relative;z-index:2;font-size:clamp(1.8rem,5vw,3rem);font-weight:900;line-height:1.1;margin-bottom:.5rem;animation:slideUp .8s ease .5s both;}
+  .hero h1 .purple{color:var(--purple-l);}
+  .hero-sub{position:relative;z-index:2;font-size:.85rem;color:var(--gray);max-width:400px;line-height:1.6;margin:0 auto 2rem;animation:slideUp .8s ease .7s both;}
+  .hero-sub strong{color:var(--white);}
+
+  /* SVG Monitor */
+  .monitor-container{position:relative;z-index:2;margin-bottom:2rem;animation:slideUp .8s ease .8s both;filter:drop-shadow(0 20px 50px rgba(124,92,252,0.15));}
+
+  .hero-deadline{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.4rem;background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);border-radius:50px;padding:.4rem 1rem;font-size:.7rem;font-weight:600;color:#FCA5A5;animation:fadeIn .8s ease 1s both;}
+  .scroll-cue{position:relative;z-index:2;color:rgba(255,255,255,0.2);font-size:.68rem;letter-spacing:1px;margin-top:1.5rem;animation:fadeIn .8s ease 1.2s both,bounce 2s ease-in-out infinite 2.5s;}
+  .scroll-cue span{display:block;margin-top:.3rem;font-size:1.2rem;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  .section{position:relative;z-index:1;padding:4rem 1.5rem;}
+  .section-inner{max-width:700px;margin:0 auto;}
+
+  /* Pitch letter */
+  .pitch-section{background:var(--card);}
+  .pitch-card{background:var(--card-l);border-radius:20px;padding:2.5rem 2rem;border:1px solid rgba(124,92,252,0.15);position:relative;overflow:hidden;}
+  .pitch-card::before{content:'"';position:absolute;top:-10px;left:15px;font-size:10rem;color:rgba(124,92,252,0.04);font-family:serif;line-height:1;}
+  .pitch-to{font-size:.72rem;font-weight:600;color:var(--purple-l);margin-bottom:.3rem;}
+  .pitch-card h2{font-size:1.4rem;font-weight:800;margin-bottom:1.2rem;line-height:1.3;}
+  .pitch-body{font-size:.88rem;line-height:1.85;color:var(--gray);}
+  .pitch-body p{margin-bottom:1rem;}
+  .pitch-body .hl{font-weight:700;color:var(--white);}
+  .pitch-body .purple{color:var(--purple-l);font-weight:700;}
+  .pitch-sign{margin-top:1.5rem;font-style:italic;color:var(--lavender);font-size:.9rem;}
+
+  /* Why I deserve it - reasons */
+  .reasons-section{background:var(--bg);}
+  .reasons-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .reason-grid{display:flex;flex-direction:column;gap:1rem;}
+  .reason{display:flex;gap:1rem;background:var(--card);border:1px solid rgba(255,255,255,0.04);border-radius:16px;padding:1.3rem;transition:transform .3s ease,border-color .3s ease;position:relative;overflow:hidden;}
+  .reason:hover{transform:translateX(4px);border-color:var(--purple);}
+  .reason-num{font-family:'Space Mono',monospace;font-size:1.5rem;font-weight:700;color:var(--purple);min-width:30px;}
+  .reason h3{font-size:.88rem;font-weight:700;margin-bottom:.2rem;}
+  .reason p{font-size:.75rem;color:var(--gray);line-height:1.5;}
+
+  /* Monitor specs */
+  .specs-section{background:var(--card);}
+  .specs-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .specs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .spec{background:var(--bg);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:1.2rem;text-align:center;transition:transform .3s ease,border-color .3s ease;}
+  .spec:hover{transform:translateY(-3px);border-color:var(--purple);}
+  .spec-val{font-family:'Space Mono',monospace;font-size:1.2rem;font-weight:700;color:var(--purple-l);}
+  .spec-label{font-size:.58rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-top:.2rem;}
+
+  /* Current vs Upgrade */
+  .compare-section{background:var(--bg);}
+  .compare-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+  .compare-card{border-radius:16px;padding:1.5rem;text-align:center;border:2px solid transparent;}
+  .compare-card.current{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.15);}
+  .compare-card.upgrade{background:rgba(124,92,252,0.08);border-color:rgba(124,92,252,0.2);}
+  .compare-emoji{font-size:2rem;margin-bottom:.6rem;display:block;}
+  .compare-card h3{font-size:.9rem;font-weight:800;margin-bottom:.5rem;}
+  .compare-card.current h3{color:#FCA5A5;}
+  .compare-card.upgrade h3{color:var(--purple-l);}
+  .compare-list{text-align:left;font-size:.72rem;color:var(--gray);line-height:1.8;}
+  .compare-list .item{display:flex;align-items:center;gap:.4rem;}
+  .compare-list .x{color:#EF4444;font-weight:700;}
+  .compare-list .check{color:var(--purple-l);font-weight:700;}
+
+  /* Daily use */
+  .daily-section{background:var(--card);}
+  .daily-section h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:800;text-align:center;margin-bottom:2rem;}
+  .daily-list{display:flex;flex-direction:column;gap:.7rem;}
+  .daily-item{display:flex;align-items:center;gap:1rem;background:var(--bg);border:1px solid rgba(255,255,255,0.04);border-radius:12px;padding:.9rem 1.2rem;transition:transform .3s ease;}
+  .daily-item:hover{transform:translateX(4px);}
+  .daily-time{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--purple-l);min-width:52px;text-align:right;}
+  .daily-item h3{font-size:.8rem;font-weight:600;}
+  .daily-item p{font-size:.65rem;color:var(--gray);}
+
+  .cta{background:linear-gradient(160deg,var(--obsidian),var(--bg) 50%,rgba(124,92,252,0.08));text-align:center;padding:4rem 2rem;position:relative;}
+  .cta-emoji{font-size:2.5rem;margin-bottom:1rem;}
+  .cta h2{font-size:clamp(1.4rem,4vw,1.8rem);font-weight:800;margin-bottom:.6rem;}
+  .cta p{color:var(--gray);max-width:420px;margin:0 auto 1.5rem;line-height:1.7;font-size:.82rem;}
+  .cta-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;}
+  .ctag{background:rgba(124,92,252,0.1);border:1px solid rgba(124,92,252,0.2);color:var(--purple-l);padding:.4rem 1rem;border-radius:6px;font-size:.7rem;font-weight:600;transition:all .3s ease;}
+  .ctag:hover{background:rgba(124,92,252,0.2);color:var(--white);}
+  .footer{background:var(--obsidian);text-align:center;padding:1.2rem;font-size:.58rem;color:rgba(139,133,160,0.3);}
+  .reveal{opacity:0;transform:translateY(25px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  @media(max-width:500px){.section{padding:3rem 1.2rem;}.specs-grid{grid-template-columns:repeat(3,1fr);gap:.6rem;}.spec{padding:.9rem .5rem;}.compare-grid{grid-template-columns:1fr 1fr;gap:.8rem;}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-brand">KREOSPHERE</div>
+  <h1>My Pitch for the<br><span class="purple">Obsidian 100Hz</span></h1>
+  <p class="hero-sub">The best pitch wins. Here's mine, <strong>@isawsukul</strong> — from a QA automation engineer who stares at screens for 10+ hours a day.</p>
+
+  <!-- SVG Monitor -->
+  <div class="monitor-container">
+    <svg width="260" height="180" viewBox="0 0 260 180" fill="none">
+      <!-- Monitor shadow -->
+      <ellipse cx="130" cy="172" rx="80" ry="6" fill="rgba(124,92,252,0.06)"/>
+      <!-- Stand base -->
+      <rect x="90" y="160" width="80" height="8" rx="2" fill="#1A1625"/>
+      <rect x="95" y="155" width="70" height="8" rx="2" fill="#221E30"/>
+      <!-- Stand neck -->
+      <rect x="118" y="140" width="24" height="18" rx="3" fill="#2C2740"/>
+      <rect x="122" y="135" width="16" height="8" rx="2" fill="#352F48"/>
+      <!-- Monitor body -->
+      <rect x="20" y="10" width="220" height="128" rx="6" fill="#0D0A14"/>
+      <rect x="22" y="12" width="216" height="124" rx="5" fill="#151020"/>
+      <!-- Bezels -->
+      <rect x="26" y="16" width="208" height="116" rx="3" fill="#1A1530"/>
+      <!-- Screen -->
+      <rect x="28" y="18" width="204" height="112" rx="2" fill="#0A0816"/>
+      <!-- Screen content - code editor mockup -->
+      <rect x="28" y="18" width="45" height="112" fill="rgba(124,92,252,0.03)"/>
+      <!-- File tree lines -->
+      <rect x="33" y="28" width="30" height="2" rx="1" fill="rgba(124,92,252,0.15)"/>
+      <rect x="37" y="35" width="25" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+      <rect x="37" y="42" width="20" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+      <rect x="37" y="49" width="28" height="2" rx="1" fill="rgba(124,92,252,0.1)"/>
+      <rect x="37" y="56" width="22" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+      <!-- Code lines -->
+      <rect x="80" y="28" width="60" height="2" rx="1" fill="rgba(124,92,252,0.2)"/>
+      <rect x="85" y="35" width="80" height="2" rx="1" fill="rgba(167,139,250,0.15)"/>
+      <rect x="85" y="42" width="55" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+      <rect x="85" y="49" width="90" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+      <rect x="85" y="56" width="70" height="2" rx="1" fill="rgba(167,139,250,0.12)"/>
+      <rect x="85" y="63" width="45" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+      <rect x="85" y="70" width="85" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+      <rect x="80" y="77" width="50" height="2" rx="1" fill="rgba(124,92,252,0.2)"/>
+      <rect x="85" y="84" width="75" height="2" rx="1" fill="rgba(255,255,255,0.08)"/>
+      <rect x="85" y="91" width="60" height="2" rx="1" fill="rgba(167,139,250,0.12)"/>
+      <!-- Terminal at bottom -->
+      <rect x="28" y="100" width="204" height="30" fill="rgba(0,0,0,0.3)"/>
+      <rect x="33" y="105" width="40" height="2" rx="1" fill="rgba(16,185,129,0.3)"/>
+      <rect x="33" y="112" width="70" height="2" rx="1" fill="rgba(255,255,255,0.06)"/>
+      <rect x="33" y="119" width="50" height="2" rx="1" fill="rgba(16,185,129,0.2)"/>
+      <!-- Brand logo -->
+      <text x="130" y="142" text-anchor="middle" fill="#352F48" font-size="5" font-family="sans-serif" letter-spacing="2">krea.</text>
+      <!-- 100Hz badge -->
+      <rect x="185" y="22" width="40" height="12" rx="2" fill="rgba(124,92,252,0.2)"/>
+      <text x="205" y="30" text-anchor="middle" fill="var(--purple-l)" font-size="5" font-weight="bold" font-family="monospace">100Hz</text>
+    </svg>
+  </div>
+
+  <div class="hero-deadline">⏰ Deadline: 28th April, 19:30 hours</div>
+  <div class="scroll-cue">Read my pitch<span>↓</span></div>
+</section>
+
+<!-- The Pitch -->
+<section class="section pitch-section">
+  <div class="section-inner">
+    <div class="pitch-card reveal">
+      <div class="pitch-to">Dear @isawsukul, founder of Kreosphere —</div>
+      <h2>I stare at screens 10+ hours a day. Shouldn't those hours be on something worthy?</h2>
+      <div class="pitch-body">
+        <p>I'm a <span class="hl">Senior QA Automation Engineer</span>. My job is to break software before users do — writing Selenium scripts, debugging test failures, reviewing CI/CD pipelines, analyzing regression reports. Every single day, for <span class="purple">10+ hours</span>, my eyes are locked onto a monitor.</p>
+        <p>Right now, that monitor is a basic <span class="hl">60Hz panel</span> that was already old when I started using it. The colors are washed out. The response time makes scrolling through long test logs feel like watching a slideshow. And the eye strain? Let's just say my optician and I are on a first-name basis.</p>
+        <p>The <span class="purple">Obsidian 100Hz</span> isn't just an upgrade — it's a <span class="hl">health investment</span>. Smoother refresh rates mean less eye fatigue. Better color accuracy means I can spot UI bugs I currently miss. The extra screen real estate means I can finally have my IDE, terminal, and test report open <em>without</em> playing alt-tab Olympics.</p>
+        <p>I don't want this monitor for gaming or flexing. I want it because I've <span class="hl">earned the right to stare at something beautiful</span> after 10 years of staring at mediocre panels while doing work I love.</p>
+        <p>Your tagline says <span class="purple">"Your favorite celebrity ditched you, but we won't."</span> Well, Sukul — my current monitor has been ditching me for years. Don't let your best product do the same. 🖥️</p>
+      </div>
+      <div class="pitch-sign">— A QA engineer from Chennai who'll appreciate every single Hz.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Reasons -->
+<section class="section reasons-section">
+  <div class="section-inner">
+    <h2 class="reveal">5 Reasons I Deserve This</h2>
+    <div class="reason-grid">
+      <div class="reason reveal"><div class="reason-num">01</div><div><h3>10+ Hours Daily Screen Time</h3><p>Not doom-scrolling — actual productive work. Selenium, Jenkins, TestNG, debugging. My monitor is my most-used tool.</p></div></div>
+      <div class="reason reveal"><div class="reason-num">02</div><div><h3>Eye Strain Is Real</h3><p>60Hz + long hours = frequent headaches. 100Hz would be a genuine quality-of-life upgrade for my eyes.</p></div></div>
+      <div class="reason reveal"><div class="reason-num">03</div><div><h3>I'll Actually Use It for Work</h3><p>IDE + terminal + test reports + browser — I need every pixel of real estate. This monitor would transform my workflow.</p></div></div>
+      <div class="reason reveal"><div class="reason-num">04</div><div><h3>UI Bug Hunter Needs Good Colors</h3><p>I test payment platform UIs daily. Accurate colors help me catch visual bugs that washed-out monitors hide.</p></div></div>
+      <div class="reason reveal"><div class="reason-num">05</div><div><h3>I'll Be Your Best Testimonial</h3><p>10 years of QA experience writing detailed feedback? You'll get the most thorough product review ever written.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Specs -->
+<section class="section specs-section">
+  <div class="section-inner">
+    <h2 class="reveal">Obsidian 100Hz — The Specs That Matter</h2>
+    <div class="specs-grid reveal">
+      <div class="spec"><div class="spec-val">100Hz</div><div class="spec-label">Refresh Rate</div></div>
+      <div class="spec"><div class="spec-val">IPS</div><div class="spec-label">Panel Type</div></div>
+      <div class="spec"><div class="spec-val">sRGB</div><div class="spec-label">Color Accurate</div></div>
+      <div class="spec"><div class="spec-val">Low</div><div class="spec-label">Blue Light</div></div>
+      <div class="spec"><div class="spec-val">Ergo</div><div class="spec-label">Adjustable Stand</div></div>
+      <div class="spec"><div class="spec-val">USB-C</div><div class="spec-label">Connectivity</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Current vs Upgrade -->
+<section class="section compare-section">
+  <div class="section-inner">
+    <h2 class="reveal">My Current Setup vs Obsidian</h2>
+    <div class="compare-grid reveal">
+      <div class="compare-card current">
+        <span class="compare-emoji">😩</span>
+        <h3>Current Monitor</h3>
+        <div class="compare-list">
+          <div class="item"><span class="x">✗</span> 60Hz — choppy scrolling</div>
+          <div class="item"><span class="x">✗</span> Washed-out colors</div>
+          <div class="item"><span class="x">✗</span> Eye strain after 4 hours</div>
+          <div class="item"><span class="x">✗</span> Fixed stand, bad posture</div>
+          <div class="item"><span class="x">✗</span> Zero modern ports</div>
+        </div>
+      </div>
+      <div class="compare-card upgrade">
+        <span class="compare-emoji">🤩</span>
+        <h3>Obsidian 100Hz</h3>
+        <div class="compare-list">
+          <div class="item"><span class="check">✓</span> 100Hz butter-smooth</div>
+          <div class="item"><span class="check">✓</span> IPS color accuracy</div>
+          <div class="item"><span class="check">✓</span> Low blue light tech</div>
+          <div class="item"><span class="check">✓</span> Ergonomic adjustable</div>
+          <div class="item"><span class="check">✓</span> USB-C + modern I/O</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Daily schedule -->
+<section class="section daily-section">
+  <div class="section-inner">
+    <h2 class="reveal">My 10+ Hour Monitor Day</h2>
+    <div class="daily-list">
+      <div class="daily-item reveal"><div class="daily-time">8:00 AM</div><div><h3>Jira + Standup Prep</h3><p>Review tickets, plan test scenarios for the day</p></div></div>
+      <div class="daily-item reveal"><div class="daily-time">9:00 AM</div><div><h3>Selenium Scripting</h3><p>Writing and debugging automation test cases in Java</p></div></div>
+      <div class="daily-item reveal"><div class="daily-time">11:00 AM</div><div><h3>Jenkins Pipeline Review</h3><p>Monitoring CI/CD runs, analyzing build failures</p></div></div>
+      <div class="daily-item reveal"><div class="daily-time">1:00 PM</div><div><h3>UI Testing + Bug Reports</h3><p>Visual testing where color accuracy actually matters</p></div></div>
+      <div class="daily-item reveal"><div class="daily-time">3:00 PM</div><div><h3>Regression Analysis</h3><p>Side-by-side test reports — need screen real estate badly</p></div></div>
+      <div class="daily-item reveal"><div class="daily-time">5:00 PM</div><div><h3>Code Reviews + Documentation</h3><p>Reviewing PRs and writing test documentation</p></div></div>
+      <div class="daily-item reveal"><div class="daily-time">7:00 PM</div><div><h3>Learning + Upskilling</h3><p>DSA practice, AWS study, AI integration research</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-emoji">🖥️✨</div>
+  <h2>The Best Pitch? The Most Honest One.</h2>
+  <p>No gimmicks, no celebrity impersonations — just a hardworking engineer who'll appreciate every Hz, every pixel, every feature. Pick me, @isawsukul.</p>
+  <div class="cta-tags">
+    <span class="ctag">@kreosphere</span>
+    <span class="ctag">@isawsukul</span>
+    <span class="ctag">#Kreosphere</span>
+    <span class="ctag">#Obsidian100Hz</span>
+    <span class="ctag">#BestPitchWins</span>
+  </div>
+</section>
+
+<footer class="footer">Made with 🖥️ for the Kreosphere Obsidian 100Hz Giveaway — Deadline: 28 April 2026, 19:30</footer>
+
+<script>
+const r=document.querySelectorAll('.reveal');
+const o=new IntersectionObserver(e=>{e.forEach((el,i)=>{if(el.isIntersecting){setTimeout(()=>el.target.classList.add('visible'),i*80);o.unobserve(el.target);}});},{threshold:.12});
+r.forEach(el=>o.observe(el));
+</script>
+</body>
+</html>
